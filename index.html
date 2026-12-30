@@ -622,7 +622,7 @@
            2. DATA RASMI SMK KEMAYAN 2027 (SATU SUMBER KEBENARAN — V4)
         ========================================================= */
         // Jadual Guru Bertugas Mingguan 2027 (Lengkap Minggu 1–44)
-        const DUTY_SCHEDULE = [
+        let DUTY_SCHEDULE = [
             { week: '1', date: '4–8 Jan 2027', teachers: ["Tan Lai Huat", "Sharifah Nurul Hasanah binti Syed Mashhor", "Siti Norashikin binti Kamaruddin"], note: '' },
             { week: '2', date: '11–15 Jan 2027', teachers: ["Amir Hazmi bin Mohd Zuhri", "Narlina@Nurlina binti Jamian@Jamiai", "Nurul Aine binti Kushiar"], note: '' },
             { week: '3', date: '18–22 Jan 2027', teachers: ["Amran bin Che Ramli", "Nurul Atiqah binti Zainuren", "Padmawadi A/P Batumalai"], note: '' },
@@ -673,6 +673,35 @@
             { isHoliday: true, isFinal: true, week: '—', date: '4–31 Dis 2027', teachers: ['CUTI AKHIR PERSEKOLAHAN 2027'], note: '28 Hari' }
         ];
 
+        const BUILTIN_DUTY_SCHEDULE = JSON.parse(JSON.stringify(DUTY_SCHEDULE));
+        let dutySource = 'Jadual terbina dalam (versi PDF 30 Dis 2026)';
+        function dutyNorm(v) { return String(v).toLowerCase().replace(/[^a-z0-9]/g,''); }
+        async function syncDutySchedule(pdf, loadId) {
+            const names = [...new Set(BUILTIN_DUTY_SCHEDULE.filter(r=>!r.isHoliday).flatMap(r=>r.teachers))];
+            const rows = [];
+            for (let p=1;p<=pdf.numPages;p++) {
+                const page=await pdf.getPage(p), tc=await page.getTextContent();
+                const raw=tc.items.map(i=>i.str).join(' ');
+                if (!/JADUAL\s+GURU\s+BERTUGAS/i.test(raw) || !/CATATAN/i.test(raw)) continue;
+                const header=tc.items.find(i=>/NAMA GURU/i.test(i.str));
+                if (!header) continue;
+                const vp=page.getViewport({scale:1});
+                const items=tc.items.filter(i=>i.transform[4]>vp.width*.30 && i.transform[4]<vp.width*.71 && i.transform[5]<header.transform[5]);
+                items.sort((a,b)=>Math.abs(a.transform[5]-b.transform[5])<2?a.transform[4]-b.transform[4]:b.transform[5]-a.transform[5]);
+                const flat=dutyNorm(items.map(i=>i.str).join(' '));
+                const hits=[];
+                for(const name of names){const key=dutyNorm(name);let at=flat.indexOf(key);while(at>=0){hits.push({at,name});at=flat.indexOf(key,at+key.length);}}
+                hits.sort((a,b)=>a.at-b.at);
+                const weeks=tc.items.filter(i=>/^\d{1,2}$/.test(i.str.trim()) && i.transform[4]<vp.width*.20 && i.transform[5]<header.transform[5]).sort((a,b)=>b.transform[5]-a.transform[5]).map(i=>Number(i.str));
+                if(hits.length!==weeks.length*3) throw Error('Padanan jadual tidak lengkap pada PDF '+p);
+                weeks.forEach((w,i)=>rows.push({week:String(w),teachers:hits.slice(i*3,i*3+3).map(h=>h.name)}));
+            }
+            if(loadId!==state.pdfLoadId)return;
+            if(rows.length!==44 || new Set(rows.map(r=>r.week)).size!==44 || rows.some(r=>+r.week<1||+r.week>44))throw Error('Jadual 44 minggu tidak lengkap');
+            DUTY_SCHEDULE=BUILTIN_DUTY_SCHEDULE.map(r=>r.isHoliday?r:{...r,teachers:rows.find(x=>x.week===r.week).teachers});
+            dutySource='Jadual diselaraskan daripada PDF aktif';
+            renderStaffDirectory();
+        }
         // Senarai Lengkap 54 Warga SMK Kemayan 2027 (termasuk Bab 04: Pengurusan Pentadbiran)
         const STAFF_DATA = [
             // Pentadbir (3)
@@ -3174,6 +3203,11 @@ SMK Kemayan Terus Berjasa</p>
                     showToast(`Berjaya memuatkan ${fileName} (${pdf.numPages} muka surat).`, 'success');
                 }
 
+                DUTY_SCHEDULE = JSON.parse(JSON.stringify(BUILTIN_DUTY_SCHEDULE));
+                dutySource = 'Jadual terbina dalam — semakan PDF sedang berjalan';
+                renderStaffDirectory();
+                const dutyLoadId = state.pdfLoadId;
+                syncDutySchedule(pdf, dutyLoadId).catch(err=>{if(dutyLoadId!==state.pdfLoadId)return; dutySource='Jadual terbina dalam — padanan PDF automatik gagal; semak halaman 25–28'; renderStaffDirectory(); console.warn(err);});
                 indexPdfTextInBackground(pdf, state.pdfLoadId);
             } catch (err) {
                 setLoadingOverlay(false);
@@ -3207,7 +3241,7 @@ SMK Kemayan Terus Berjasa</p>
         }
 
         async function fetchPdfWithProgress(url, fileName) {
-            const response = await fetch(encodeURI(url));
+            const response = await fetch(encodeURI(url), {cache: "no-store"});
             if (!response.ok) return null;
 
             const contentLength = Number(response.headers.get('content-length')) || 0;
@@ -3363,7 +3397,7 @@ SMK Kemayan Terus Berjasa</p>
             });
 
             if (label) {
-                label.textContent = `Memaparkan ${filtered.length} daripada ${STAFF_DATA.length} orang warga SMK Kemayan — klik nama untuk kad tugas lengkap (termasuk Bab 04 Pentadbiran)`;
+                label.textContent = `Memaparkan ${filtered.length} daripada ${STAFF_DATA.length} orang warga SMK Kemayan — klik nama untuk kad tugas lengkap • ${dutySource}`;
             }
 
             if (!filtered.length) {
@@ -3454,7 +3488,7 @@ SMK Kemayan Terus Berjasa</p>
             bodyEl.innerHTML = `
                 <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
                     <h4 class="text-xs font-extrabold text-kemayan-blueDark uppercase mb-2">Jadual Guru Bertugas Mingguan 2027</h4>
-                    ${dutyHtml}
+                    <p class="text-xs text-slate-500 mb-2">${escapeHtml(dutySource)}</p>${dutyHtml}
                 </div>
                 <div class="p-3.5 rounded-xl bg-indigo-50/60 border border-indigo-200 shadow-sm">
                     <h4 class="text-xs font-extrabold text-indigo-900 uppercase mb-1">Tugas Pengurusan Pentadbiran (Bab 04: JK 1.1–1.23)</h4>
