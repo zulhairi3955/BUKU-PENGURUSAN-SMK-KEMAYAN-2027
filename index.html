@@ -477,7 +477,7 @@
 
         <!-- Notis Ringkas Apabila Masih Dalam Edisi Built-In -->
         <div id="scroll-builtin-notice" class="bg-amber-950/90 border-b border-amber-500/30 text-amber-100 px-3 sm:px-5 py-1.5 text-[11px] flex items-center justify-between gap-2 shrink-0">
-            <span class="truncate"><b>Mod Sandaran Built-In (36 M/S):</b> Letakkan fail <code class="px-1 py-0.5 rounded bg-black/30 text-amber-200">DRAF BUKU PENGURUSAN V30122026_4.pdf</code> di repositori GitHub yang sama untuk paparan PDF asal 104 M/S secara automatik.</span>
+            <span class="truncate"><b>Mod Sandaran Built-In (36 M/S):</b> Letakkan fail <code class="px-1 py-0.5 rounded bg-black/30 text-amber-200">DRAF BUKU PENGURUSAN V30122026_4(1).pdf</code> di repositori GitHub yang sama untuk paparan PDF asal 104 M/S secara automatik.</span>
             <button type="button" onclick="dismissBuiltinNotice()" class="text-amber-300 hover:text-white font-bold shrink-0 cursor-pointer" aria-label="Tutup notis">×</button>
         </div>
 
@@ -598,19 +598,14 @@
         /* =========================================================
            1. KONFIGURASI PDF TETAP & INISIALISASI PDF.JS
         ========================================================= */
-        const DEFAULT_PDF_FILENAME = 'DRAF BUKU PENGURUSAN V30122026_4.pdf';
+        const DEFAULT_PDF_FILENAME = 'DRAF BUKU PENGURUSAN V30122026_4(1).pdf';
         // Senarai laluan fail PDF yang disemak secara automatik di GitHub Pages (turutan keutamaan)
-        const PDF_FALLBACK_URLS = [
-            { url: './DRAF BUKU PENGURUSAN V30122026_4.pdf', name: 'DRAF BUKU PENGURUSAN V30122026_4.pdf' },
-            { url: './DRAF BUKU PENGURUSAN V30122026_3.pdf', name: 'DRAF BUKU PENGURUSAN V30122026_3.pdf' },
-            { url: './buku-pengurusan-2027.pdf', name: 'buku-pengurusan-2027.pdf' },
-            { url: './DRAF BUKU PENGURUSAN V30122026_2.pdf', name: 'DRAF BUKU PENGURUSAN V30122026_2.pdf' }
-        ];
+        const PDF_FALLBACK_URLS = [{ url: "./DRAF BUKU PENGURUSAN V30122026_4(1).pdf", name: DEFAULT_PDF_FILENAME }];
         const MAX_CACHED_SCROLL_PAGES = 24;
         // Pilihan hos awan: tampal ID fail Google Drive jika PDF asal dihoskan di Google Drive
         // Contoh: https://drive.google.com/file/d/ID_FAIL_ANDA/view -> masukkan 'ID_FAIL_ANDA'
         const GOOGLE_DRIVE_FILE_ID = '';
-        const PDF_DB_NAME = 'SMKKemayan2027_FixedPDF_DB';
+        const PDF_DB_NAME = 'SMKKemayan2027_FixedPDF_DB_30122026_4_1';
         const PDF_STORE_NAME = 'pdf_files';
         const PDF_RECORD_KEY = 'default_buku_pengurusan';
 
@@ -628,53 +623,53 @@
         ========================================================= */
         // Jadual Guru Bertugas Mingguan 2027 (Lengkap Minggu 1–44)
         const DUTY_SCHEDULE = [
-            { week: '1', date: '4–8 Jan 2027', teachers: ['Tan Lai Huat', 'Sharifah Nurul Hasanah binti Syed Mashhor', 'Siti Norashikin binti Kamaruddin', 'Amir Hazmi bin Mohd Zuhri'], note: '' },
-            { week: '2', date: '11–15 Jan 2027', teachers: ['Narlina@Nurlina binti Jamian@Jamiai', 'Nurul Aine binti Kushiar'], note: '' },
-            { week: '3', date: '18–22 Jan 2027', teachers: ['Amran bin Che Ramli', 'Nurul Atiqah binti Zainuren', 'Tan Chiew San'], note: '' },
-            { week: '4', date: '25–29 Jan 2027', teachers: ['Anuar bin Mohamed', 'Nor Adilah binti Ab Ghani', 'Wiwi Perwati binti Sikirman'], note: '' },
-            { week: '5', date: '1–5 Feb 2027', teachers: ['Hazeri Zulkalri bin Shaari', 'Hamizah binti Jusoh', 'Nur Hannah Marhah binti Sahabudin'], note: '5 Feb: TBC' },
-            { week: '6', date: '8–12 Feb 2027', teachers: ['Hishammuddin bin Mustafa', 'Chan Yin Ling', 'Khapilah binti Mahadi'], note: '9–12 Feb: TBC' },
-            { week: '7', date: '15–19 Feb 2027', teachers: ['Khairul Nizam bin Tahir', 'Maimunah binti Taip', 'Rosmalia binti Muhamad'], note: '' },
-            { week: '8', date: '22–26 Feb 2027', teachers: ['Mohd Azaha bin Kamoruddin', 'Farah Alwanie binti Ali', 'Masitah binti Md Yusop'], note: '24 Feb: Nuzul Quran' },
-            { week: '9', date: '1–5 Mac 2027', teachers: ['Mohd Henyzam bin Zamri', 'Padmawadi A/P Batumalai', 'Tan Chiew San'], note: '' },
+            { week: '1', date: '4–8 Jan 2027', teachers: ["Tan Lai Huat", "Sharifah Nurul Hasanah binti Syed Mashhor", "Siti Norashikin binti Kamaruddin"], note: '' },
+            { week: '2', date: '11–15 Jan 2027', teachers: ["Amir Hazmi bin Mohd Zuhri", "Narlina@Nurlina binti Jamian@Jamiai", "Nurul Aine binti Kushiar"], note: '' },
+            { week: '3', date: '18–22 Jan 2027', teachers: ["Amran bin Che Ramli", "Nurul Atiqah binti Zainuren", "Padmawadi A/P Batumalai"], note: '' },
+            { week: '4', date: '25–29 Jan 2027', teachers: ["Anuar bin Mohamed", "Muhammad Nur Al-Amin bin Mohamad Nazir", "Nor Adilah binti Ab Ghani"], note: '' },
+            { week: '5', date: '1–5 Feb 2027', teachers: ["Hazeri Zulkalri bin Shaari", "Hamizah binti Jusoh", "Nur Hannah Marhah binti Sahabudin"], note: '5 Feb: TBC' },
+            { week: '6', date: '8–12 Feb 2027', teachers: ["Hishammuddin bin Mustafa", "Chan Yin Ling", "Khapilah binti Mahadi"], note: '9–12 Feb: TBC' },
+            { week: '7', date: '15–19 Feb 2027', teachers: ["Khairul Nizam bin Tahir", "Maimunah binti Taip", "Rosmalia binti Muhamad"], note: '' },
+            { week: '8', date: '22–26 Feb 2027', teachers: ["Mohd Azaha bin Kamoruddin", "Farah Alwanie binti Ali", "Masitah binti Md Yusop"], note: '24 Feb: Nuzul Quran' },
+            { week: '9', date: '1–5 Mac 2027', teachers: ["Mohd Henyzam bin Zamri", "Zulkifli bin Ahmad", "Tan Chiew San"], note: '' },
             { isHoliday: true, week: '—', date: '6–14 Mac 2027', teachers: ['CUTI PENGGAL 1 2027'], note: 'Aidilfitri (10–11 Mac)' },
-            { week: '10', date: '15–19 Mac 2027', teachers: ['Mohd Nashruddin bin Jusoh', 'Tan Ching Meei', 'Wiwi Perwati binti Sikirman'], note: '' },
-            { week: '11', date: '22–26 Mac 2027', teachers: ['Mohd Nasrul Hady bin Mohd Salleh', 'Nor Aini binti Mat Said', 'Padmawadi A/P Batumalai'], note: '' },
-            { week: '12', date: '29 Mac–2 Apr 2027', teachers: ['Muhammad Nazafi bin Azman', 'Sutha A/P Kunsuraman', 'Tan Ching Meei'], note: '' },
-            { week: '13', date: '5–9 Apr 2027', teachers: ['Muhammad Nur Al-Amin bin Mohamad Nazir', 'Farah Alwanie binti Ali', 'Nurul Aine binti Kushiar'], note: '' },
-            { week: '14', date: '12–16 Apr 2027', teachers: ['Raja Muhammad Hanif bin Raja Hashim', 'Sharifah Nurul Hasanah binti Syed Mashhor', 'Sutha A/P Kunsuraman'], note: '' },
-            { week: '15', date: '19–23 Apr 2027', teachers: ['Ridzuan bin Yaacob', 'Masitah binti Md Yusop', 'Rosmalia binti Muhamad'], note: '' },
-            { week: '16', date: '26–30 Apr 2027', teachers: ['Zulhairi Asmar bin Mazlan', 'Hamizah binti Jusoh', 'Narlina@Nurlina binti Jamian@Jamiai'], note: '' },
-            { week: '17', date: '3–7 Mei 2027', teachers: ['Zulkifli bin Ahmad', 'Maimunah binti Taip', 'Nur Hannah Marhah binti Sahabudin'], note: '' },
-            { week: '18', date: '10–14 Mei 2027', teachers: ['Tan Lai Huat', 'Chan Yin Ling', 'Nurul Atiqah binti Zainuren'], note: '' },
-            { week: '19', date: '17–21 Mei 2027', teachers: ['Amir Hazmi bin Mohd Zuhri', 'Nurul Aine binti Kushiar', 'Siti Norashikin binti Kamaruddin'], note: 'Raya Korban & Wesak' },
+            { week: '10', date: '15–19 Mac 2027', teachers: ["Mohd Nashruddin bin Jusoh", "Tan Ching Meei", "Wiwi Perwati binti Sikirman"], note: '' },
+            { week: '11', date: '22–26 Mac 2027', teachers: ["Mohd Nasrul Hady bin Mohd Salleh", "Nor Aini binti Mat Said", "Padmawadi A/P Batumalai"], note: '' },
+            { week: '12', date: '29 Mac–2 Apr 2027', teachers: ["Muhammad Nazafi bin Azman", "Nor Adilah binti Ab Ghani", "Sutha A/P Kunsuraman"], note: '' },
+            { week: '13', date: '5–9 Apr 2027', teachers: ["Muhammad Nur Al-Amin bin Mohamad Nazir", "Ridzuan bin Yaacob", "Nurul Aine binti Kushiar"], note: '' },
+            { week: '14', date: '12–16 Apr 2027', teachers: ["Raja Muhammad Hanif bin Raja Hashim", "Khapilah binti Mahadi", "Sharifah Nurul Hasanah binti Syed Mashhor"], note: '' },
+            { week: '15', date: '19–23 Apr 2027', teachers: ["Khairul Nizam bin Tahir", "Rosmalia binti Muhamad", "Siti Norashikin binti Kamaruddin"], note: '' },
+            { week: '16', date: '26–30 Apr 2027', teachers: ["Zulhairi Asmar bin Mazlan", "Hamizah binti Jusoh", "Narlina@Nurlina binti Jamian@Jamiai"], note: '' },
+            { week: '17', date: '3–7 Mei 2027', teachers: ["Zulkifli bin Ahmad", "Maimunah binti Taip", "Nur Hannah Marhah binti Sahabudin"], note: '' },
+            { week: '18', date: '10–14 Mei 2027', teachers: ["Tan Lai Huat", "Chan Yin Ling", "Masitah binti Md Yusop"], note: '' },
+            { week: '19', date: '17–21 Mei 2027', teachers: ["Amir Hazmi bin Mohd Zuhri", "Mohd Nasrul Hady bin Mohd Salleh", "Wiwi Perwati binti Sikirman"], note: 'Raya Korban & Wesak' },
             { isHoliday: true, week: '—', date: '22 Mei–6 Jun 2027', teachers: ['CUTI PERTENGAHAN TAHUN 2027'], note: '16 Hari' },
-            { week: '20', date: '7–11 Jun 2027', teachers: ['Amran bin Che Ramli', 'Farah Alwanie binti Ali', 'Nor Aini binti Mat Said'], note: '7 Jun: YDP Agong' },
-            { week: '21', date: '14–18 Jun 2027', teachers: ['Anuar bin Mohamed', 'Khapilah binti Mahadi', 'Rosmalia binti Muhamad'], note: '' },
-            { week: '22', date: '21–25 Jun 2027', teachers: ['Hazeri Zulkalri bin Shaari', 'Nor Aini binti Mat Said', 'Sharifah Nurul Hasanah binti Syed Mashhor'], note: '' },
-            { week: '23', date: '28 Jun–2 Jul 2027', teachers: ['Hishammuddin bin Mustafa', 'Nor Adilah binti Ab Ghani', 'Nurul Atiqah binti Zainuren'], note: '' },
-            { week: '24', date: '5–9 Jul 2027', teachers: ['Khairul Nizam bin Tahir', 'Khapilah binti Mahadi', 'Tan Ching Meei'], note: '' },
-            { week: '25', date: '12–16 Jul 2027', teachers: ['Mohd Azaha bin Kamoruddin', 'Chan Yin Ling', 'Tan Chiew San'], note: '' },
-            { week: '26', date: '19–23 Jul 2027', teachers: ['Mohd Henyzam bin Zamri', 'Hamizah binti Jusoh', 'Siti Norashikin binti Kamaruddin'], note: '' },
-            { week: '27', date: '26–30 Jul 2027', teachers: ['Mohd Nashruddin bin Jusoh', 'Masitah binti Md Yusop', 'Nur Hannah Marhah binti Sahabudin'], note: '30 Jul: Sultan Pahang' },
-            { week: '28', date: '2–6 Ogos 2027', teachers: ['Mohd Nasrul Hady bin Mohd Salleh', 'Nor Adilah binti Ab Ghani', 'Nurul Aine binti Kushiar'], note: '' },
-            { week: '29', date: '9–13 Ogos 2027', teachers: ['Muhammad Nazafi bin Azman', 'Maimunah binti Taip', 'Tan Ching Meei'], note: '' },
-            { week: '30', date: '16–20 Ogos 2027', teachers: ['Muhammad Nur Al-Amin bin Mohamad Nazir', 'Masitah binti Md Yusop', 'Sutha A/P Kunsuraman'], note: '15–16 Ogos: Maulidur Rasul' },
-            { week: '31', date: '23–27 Ogos 2027', teachers: ['Raja Muhammad Hanif bin Raja Hashim', 'Chan Yin Ling', 'Padmawadi A/P Batumalai'], note: '' },
+            { week: '20', date: '7–11 Jun 2027', teachers: ["Amran bin Che Ramli", "Farah Alwanie binti Ali", "Sutha A/P Kunsuraman"], note: '7 Jun: YDP Agong' },
+            { week: '21', date: '14–18 Jun 2027', teachers: ["Anuar bin Mohamed", "Muhammad Nazafi bin Azman", "Tan Ching Meei"], note: '' },
+            { week: '22', date: '21–25 Jun 2027', teachers: ["Hazeri Zulkalri bin Shaari", "Nor Aini binti Mat Said", "Sharifah Nurul Hasanah binti Syed Mashhor"], note: '' },
+            { week: '23', date: '28 Jun–2 Jul 2027', teachers: ["Hishammuddin bin Mustafa", "Raja Muhammad Hanif bin Raja Hashim", "Nurul Atiqah binti Zainuren"], note: '' },
+            { week: '24', date: '5–9 Jul 2027', teachers: ["Khairul Nizam bin Tahir", "Khapilah binti Mahadi", "Padmawadi A/P Batumalai"], note: '' },
+            { week: '25', date: '12–16 Jul 2027', teachers: ["Mohd Azaha bin Kamoruddin", "Zulhairi Asmar bin Mazlan", "Tan Chiew San"], note: '' },
+            { week: '26', date: '19–23 Jul 2027', teachers: ["Mohd Henyzam bin Zamri", "Hamizah binti Jusoh", "Siti Norashikin binti Kamaruddin"], note: '' },
+            { week: '27', date: '26–30 Jul 2027', teachers: ["Mohd Nashruddin bin Jusoh", "Nur Hannah Marhah binti Sahabudin", "Rosmalia binti Muhamad"], note: '30 Jul: Sultan Pahang' },
+            { week: '28', date: '2–6 Ogos 2027', teachers: ["Mohd Nasrul Hady bin Mohd Salleh", "Nor Adilah binti Ab Ghani", "Nurul Aine binti Kushiar"], note: '' },
+            { week: '29', date: '9–13 Ogos 2027', teachers: ["Muhammad Nazafi bin Azman", "Farah Alwanie binti Ali", "Tan Ching Meei"], note: '' },
+            { week: '30', date: '16–20 Ogos 2027', teachers: ["Muhammad Nur Al-Amin bin Mohamad Nazir", "Masitah binti Md Yusop", "Sutha A/P Kunsuraman"], note: '15–16 Ogos: Maulidur Rasul' },
+            { week: '31', date: '23–27 Ogos 2027', teachers: ["Raja Muhammad Hanif bin Raja Hashim", "Chan Yin Ling", "Nurul Atiqah binti Zainuren"], note: '' },
             { isHoliday: true, week: '—', date: '28 Ogos–5 Sep 2027', teachers: ['CUTI PENGGAL 2 2027'], note: '9 Hari' },
-            { week: '32', date: '6–10 Sep 2027', teachers: ['Ridzuan bin Yaacob', 'Hamizah binti Jusoh', 'Wiwi Perwati binti Sikirman'], note: '' },
-            { week: '33', date: '13–17 Sep 2027', teachers: ['Zulhairi Asmar bin Mazlan', 'Narlina@Nurlina binti Jamian@Jamiai', 'Padmawadi A/P Batumalai'], note: '16 Sep: Hari Malaysia' },
-            { week: '34', date: '20–24 Sep 2027', teachers: ['Zulkifli bin Ahmad', 'Sharifah Nurul Hasanah binti Syed Mashhor', 'Tan Chiew San'], note: '' },
-            { week: '35', date: '27 Sep–1 Okt 2027', teachers: ['Tan Lai Huat', 'Maimunah binti Taip', 'Siti Norashikin binti Kamaruddin'], note: '' },
-            { week: '36', date: '4–8 Okt 2027', teachers: ['Amir Hazmi bin Mohd Zuhri', 'Khapilah binti Mahadi', 'Sutha A/P Kunsuraman'], note: '' },
-            { week: '37', date: '11–15 Okt 2027', teachers: ['Amran bin Che Ramli', 'Nur Hannah Marhah binti Sahabudin', 'Rosmalia binti Muhamad'], note: '' },
-            { week: '38', date: '18–22 Okt 2027', teachers: ['Anuar bin Mohamed', 'Narlina@Nurlina binti Jamian@Jamiai', 'Wiwi Perwati binti Sikirman'], note: '' },
-            { week: '39', date: '25–29 Okt 2027', teachers: ['Hazeri Zulkalri bin Shaari', 'Farah Alwanie binti Ali', 'Hamizah binti Jusoh'], note: '27–29 Okt: Deepavali' },
-            { week: '40', date: '1–5 Nov 2027', teachers: ['Hishammuddin bin Mustafa', 'Nor Adilah binti Ab Ghani', 'Nor Aini binti Mat Said'], note: '' },
-            { week: '41', date: '8–12 Nov 2027', teachers: ['Khairul Nizam bin Tahir', 'Khapilah binti Mahadi', 'Narlina@Nurlina binti Jamian@Jamiai'], note: '' },
-            { week: '42', date: '15–19 Nov 2027', teachers: ['Mohd Azaha bin Kamoruddin', 'Chan Yin Ling', 'Masitah binti Md Yusop'], note: '' },
-            { week: '43', date: '22–26 Nov 2027', teachers: ['Mohd Henyzam bin Zamri', 'Maimunah binti Taip', 'Nurul Atiqah binti Zainuren'], note: '' },
-            { week: '44', date: '29 Nov–3 Dis 2027', teachers: ['Mohd Nashruddin bin Jusoh', 'Farah Alwanie binti Ali', 'Nor Adilah binti Ab Ghani'], note: '' },
+            { week: '32', date: '6–10 Sep 2027', teachers: ["Ridzuan bin Yaacob", "Nor Aini binti Mat Said", "Wiwi Perwati binti Sikirman"], note: '' },
+            { week: '33', date: '13–17 Sep 2027', teachers: ["Zulhairi Asmar bin Mazlan", "Narlina@Nurlina binti Jamian@Jamiai", "Padmawadi A/P Batumalai"], note: '16 Sep: Hari Malaysia' },
+            { week: '34', date: '20–24 Sep 2027', teachers: ["Zulkifli bin Ahmad", "Sharifah Nurul Hasanah binti Syed Mashhor", "Tan Chiew San"], note: '' },
+            { week: '35', date: '27 Sep–1 Okt 2027', teachers: ["Tan Lai Huat", "Maimunah binti Taip", "Siti Norashikin binti Kamaruddin"], note: '' },
+            { week: '36', date: '4–8 Okt 2027', teachers: ["Amir Hazmi bin Mohd Zuhri", "Khapilah binti Mahadi", "Nurul Aine binti Kushiar"], note: '' },
+            { week: '37', date: '11–15 Okt 2027', teachers: ["Amran bin Che Ramli", "Nur Hannah Marhah binti Sahabudin", "Rosmalia binti Muhamad"], note: '' },
+            { week: '38', date: '18–22 Okt 2027', teachers: ["Anuar bin Mohamed", "Sutha A/P Kunsuraman", "Tan Ching Meei"], note: '' },
+            { week: '39', date: '25–29 Okt 2027', teachers: ["Hazeri Zulkalri bin Shaari", "Farah Alwanie binti Ali", "Hamizah binti Jusoh"], note: '27–29 Okt: Deepavali' },
+            { week: '40', date: '1–5 Nov 2027', teachers: ["Hishammuddin bin Mustafa", "Ridzuan bin Yaacob", "Nor Aini binti Mat Said"], note: '' },
+            { week: '41', date: '8–12 Nov 2027', teachers: ["Khairul Nizam bin Tahir", "Narlina@Nurlina binti Jamian@Jamiai", "Wiwi Perwati binti Sikirman"], note: '' },
+            { week: '42', date: '15–19 Nov 2027', teachers: ["Mohd Azaha bin Kamoruddin", "Chan Yin Ling", "Masitah binti Md Yusop"], note: '' },
+            { week: '43', date: '22–26 Nov 2027', teachers: ["Mohd Henyzam bin Zamri", "Maimunah binti Taip", "Nurul Atiqah binti Zainuren"], note: '' },
+            { week: '44', date: '29 Nov–3 Dis 2027', teachers: ["Mohd Nashruddin bin Jusoh", "Nor Adilah binti Ab Ghani", "Tan Chiew San"], note: '' },
             { isHoliday: true, isFinal: true, week: '—', date: '4–31 Dis 2027', teachers: ['CUTI AKHIR PERSEKOLAHAN 2027'], note: '28 Hari' }
         ];
 
